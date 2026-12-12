@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>О проекте — {{ project_title }}</title>
+</head>
+<body>
+    <main>
+        <h1>О проекте {{ project_title }}</h1>
+        <p>Автор: {{ author_name }}</p>
+        <p>Цель: {{ project.purpose }}</p>
+        <p>Этап: {{ project.stage }}</p>
+
+        <h2>Технологии</h2>
+        <p>{{ technologies.0 }}, {{ technologies.1 }},
+           {{ technologies.2 }}, {{ technologies.3 }}</p>
+
+        <p><a href="/">На главную</a></p>
+    </main>
+</body>
+</html>
