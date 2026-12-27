@@ -1,3 +1,5 @@
+from django.core.paginator import Paginator
+from django.http import Http404
 from django.shortcuts import render
 
 from .data import CATEGORIES, POSTS
@@ -8,7 +10,7 @@ def index(request):
         "title": "Блог Рика и Морти",
         "blog_title": "Блог Рика и Морти",
         "description": "Учебный блог о программировании, Python и разработке.",
-        "posts_count": 18,
+        "posts_count": len([post for post in POSTS if post["is_published"]]),
         "author": {
             "name": "Троянский Данил",
             "role": "Начинающий backend-разработчик",
@@ -34,9 +36,37 @@ def about(request):
 
 
 def post_list(request):
-    published_posts = [post for post in POSTS if post["is_published"]]
+    q = request.GET.get("q", "").strip()
+    cat = request.GET.get("cat", "").strip()
+    filtered_posts = [post for post in POSTS if post["is_published"]]
+
+    if cat:
+        filtered_posts = [post for post in filtered_posts if post["category"]["slug"] == cat]
+    if q:
+        needle = q.casefold()
+        filtered_posts = [
+            post for post in filtered_posts
+            if needle in post["title"].casefold() or needle in post["description"].casefold()
+        ]
+
+    total_count = len(filtered_posts)
+    paginator = Paginator(filtered_posts, 5)
+    page_obj = paginator.get_page(request.GET.get("page"))
     return render(request, "blog/post_list.html", {
         "title": "Публикации",
         "categories": CATEGORIES,
-        "posts": published_posts,
+        "page_obj": page_obj,
+        "q": q,
+        "cat": cat,
+        "total_count": total_count,
     })
+
+
+def post_detail(request, post_slug):
+    post = next(
+        (item for item in POSTS if item["is_published"] and item["slug"] == post_slug),
+        None,
+    )
+    if post is None:
+        raise Http404("Публикация не найдена")
+    return render(request, "blog/post_detail.html", {"title": post["title"], "post": post})

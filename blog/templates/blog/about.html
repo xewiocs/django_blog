@@ -1,24 +1,11 @@
-{% load static %}
-<!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ title }}</title>
-  <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
-</head>
-<body>
-<main class="container">
-  <nav class="nav"><div class="nav__links">
-    <a href="{% url 'home' %}">Главная</a>
-    <a href="{% url 'post_list' %}">Публикации</a>
-    <a href="{% url 'about' %}">О проекте</a>
-  </div></nav>
+{% extends 'blog/base.html' %}
+{% block title %}{{ title }} — {{ block.super }}{% endblock title %}
+{% block content %}
   <section class="card">
     <h1>{{ title }}</h1>
     <p>{{ project.purpose }}</p>
-    <p>Автор: {{ author_name }}. {{ project.stage }}.</p>
-    <p>Технологии: {{ technologies.0 }}, {{ technologies.1 }}, {{ technologies.2 }}, {{ technologies.3 }}.</p>
+    <p>Автор: {{ author_name|default:"Автор блога" }}. {{ project.stage }}.</p>
+    <p>Технологии: {{ technologies|join:", " }}.</p>
     {% if status == "draft" %}
       <span class="badge badge--closed">Черновик</span>
     {% elif status == "beta" %}
@@ -27,6 +14,4 @@
       <span class="badge badge--open">Проект открыт</span>
     {% endif %}
   </section>
-</main>
-</body>
-</html>
+{% endblock content %}

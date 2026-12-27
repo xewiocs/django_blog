@@ -1,25 +1,11 @@
-{% load static %}
-<!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ title }}</title>
-  <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
-</head>
-<body>
-<main class="container">
-  <nav class="nav"><div class="nav__links">
-    <a href="{% url 'home' %}">Главная</a>
-    <a href="{% url 'post_list' %}">Публикации</a>
-    <a href="{% url 'about' %}">О проекте</a>
-  </div></nav>
+{% extends 'blog/base.html' %}
+{% block title %}{{ title }} — {{ block.super }}{% endblock title %}
+{% block content %}
   <section class="hero">
     <h1>{{ title }}</h1>
     <p>{{ description }}</p>
+    <p class="muted">Опубликовано историй: {{ posts_count }}</p>
     <p class="muted">Автор: {{ author.name }} — {{ author.role }}</p>
     <ul class="categories">{% for tag in tags %}<li>{{ tag }}</li>{% endfor %}</ul>
   </section>
-</main>
-</body>
-</html>
+{% endblock content %}
